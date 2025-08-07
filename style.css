@@ -1,0 +1,183 @@
+/* Reset básico */
+body {
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+  color: #333;
+  padding: 20px;
+  margin: 0;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+/* Instruções */
+.instructions {
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  color: #2e7d32;
+}
+.instructions h2 {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+#toggle-instructions {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#toggle-instructions:hover {
+  background: #1b5e20;
+}
+
+/* Formulário */
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+form label {
+  grid-column: span 2;
+}
+form input, form select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+form button {
+  grid-column: span 2;
+  padding: 10px;
+  background: #2e8b57;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+#cancel-edit {
+  background: #d9534f;
+}
+
+/* Tabela */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+table th {
+  background: #2e8b57;
+  color: white;
+}
+table img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* Ações */
+.action-btn {
+  padding: 5px 8px;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  margin: 2px;
+}
+.edit-btn { background: #0275d8; }
+.delete-btn { background: #d9534f; }
+.stock-btn { background: #5bc0de; }
+
+/* Lucro total */
+.summary-section {
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Busca */
+#search-bar {
+  width: 100%;
+  margin: 20px 0;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+/* Notificação */
+#notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #2e8b57;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 6px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.2);
+  display: none;
+  z-index: 1000;
+}
+
+/* Botão de tema */
+.theme-btn {
+  float: right;
+  margin-top: -40px;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  background: #444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Modo escuro */
+body.dark {
+  background: #121212;
+  color: #eee;
+}
+body.dark .container {
+  background: #1e1e1e;
+}
+body.dark input,
+body.dark select {
+  background: #333;
+  color: white;
+  border: 1px solid #555;
+}
+body.dark table th {
+  background: #333;
+}
+body.dark table td {
+  background: #1e1e1e;
+}
+body.dark .instructions {
+  background: #2c2c2c;
+  border-color: #444;
+  color: #a5d6a7;
+}
+body.dark #search-bar {
+  background: #2a2a2a;
+  color: white;
+  border: 1px solid #444;
+}

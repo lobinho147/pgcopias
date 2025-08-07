@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema de Estoque</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Estoque Inteligente</h1>
+    <button id="toggle-theme" class="theme-btn">🌙 Modo Escuro</button>
+
+    <!-- INSTRUÇÕES -->
+    <section class="instructions">
+      <h2>Como usar
+        <button id="toggle-instructions" title="Minimizar/Expandir">−</button>
+      </h2>
+      <div id="instructions-content">
+        <p>Este sistema foi criado por <strong>@lobinho_nix</strong>. Aqui você pode:</p>
+        <ul>
+          <li>Adicionar, editar ou excluir produtos</li>
+          <li>Fazer upload de imagem via URL ou galeria</li>
+          <li>Filtrar produtos por nome ou categoria</li>
+          <li>Gerenciar estoque com botões de + e -</li>
+          <li>Ver lucro total automaticamente</li>
+          <li>Alternar entre modo claro e escuro</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FORMULÁRIO -->
+    <section class="form-section">
+      <h2>Produto</h2>
+      <form id="product-form">
+        <input type="hidden" id="product-id" />
+        <label>Nome:</label>
+        <input type="text" id="product-name" required />
+        <label>Categoria:</label>
+        <input type="text" id="product-category" />
+        <label>Preço de Compra:</label>
+        <input type="number" id="product-buy-price" step="0.01" required />
+        <label>Preço de Venda:</label>
+        <input type="number" id="product-sell-price" step="0.01" required />
+        <label>Quantidade:</label>
+        <input type="number" id="product-quantity" required />
+        <label>Foto (URL ou arquivo):</label>
+        <input type="url" id="product-photo" placeholder="https://..." />
+        <input type="file" id="product-photo-file" accept="image/*" />
+        <button type="submit">Salvar Produto</button>
+        <button type="button" id="cancel-edit" style="display:none;">Cancelar</button>
+      </form>
+    </section>
+
+    <!-- BARRA DE BUSCA -->
+    <input type="text" id="search-bar" placeholder="Buscar produto..." />
+
+    <!-- TABELA DE PRODUTOS -->
+    <section class="list-section">
+      <h2>Produtos</h2>
+      <table id="products-table">
+        <thead>
+          <tr>
+            <th>Foto</th>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Compra (R$)</th>
+            <th>Venda (R$)</th>
+            <th>Quantidade</th>
+            <th>Lucro</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="summary-section">
+      <p id="total-profit">Lucro total: R$ 0,00</p>
+    </section>
+
+    <div id="notification" class="hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

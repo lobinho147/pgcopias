@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bate-papo - Lobinho_nix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Chat com Cliente</h1>
+    <div id="chat-box"></div>
+    <form id="chat-form">
+      <input type="text" id="chat-input" placeholder="Digite sua mensagem..." required>
+      <button type="submit">Enviar</button>
+    </form>
+    <a href="index.html">⬅ Voltar ao Estoque</a>
+  </div>
+
+<script>
+  const chatBox = document.getElementById('chat-box');
+  const form = document.getElementById('chat-form');
+  const input = document.getElementById('chat-input');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const msg = input.value.trim();
+    if (!msg) return;
+    const p = document.createElement('p');
+    p.textContent = "Você: " + msg;
+    chatBox.appendChild(p);
+    input.value = '';
+    chatBox.scrollTop = chatBox.scrollHeight;
+  });
+</script>
+</body>
+</html>
